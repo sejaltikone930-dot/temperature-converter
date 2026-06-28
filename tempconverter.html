@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Temperature Generator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff006f, #ebecef);
+      color: white;
+      text-align: center;
+      padding-top: 100px;
+    }
+
+    .box {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 30px;
+      border-radius: 15px;
+      width: 350px;
+      margin: auto;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    label {
+      font-size: 18px;
+    }
+
+    input {
+      width: 60px;
+      padding: 5px;
+      font-size: 16px;
+      text-align: center;
+      border: none;
+      border-radius: 5px;
+      margin: 5px;
+    }
+
+    select {
+      padding: 5px;
+      font-size: 16px;
+      border-radius: 5px;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin-top: 20px;
+      background-color: #ff505000;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    button:hover {722;
+    }
+
+    #result {
+      margin-top: 20px;
+      background-color: #ff5
+      font-size: 28px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1> Temperature Generator</h1>
+    <label>Min Temp:</label>
+    <input type="number" id="min" value="0">
+    <label>Max Temp:</label>
+    <input type="number" id="max" value="50">
+    <br><br>
+    <label>Unit:</label>
+    <select id="unit"> 
+      <option value="C">Celsius (°C)</option>
+      <option value="F">Fahrenheit (°F)</option>
+    </select>
+    <br>
+    <button onclick="generateTemp()">Generate Temperature</button>
+
+    <div id="result">-- °C</div>
+  </div>
+
+  <script>
+    function generateTemp() {
+      let min = parseFloat(document.getElementById('min').value);
+      let max = parseFloat(document.getElementById('max').value);
+      let unit = document.getElementById('unit').value;
+
+     
+      let temp = (Math.random() * (max - min) + min).toFixed(2);
+
+
+      document.getElementById('result').innerHTML = temp + " °" + unit;
+    }
+  </script>
+</body>
+</html>
